@@ -1,0 +1,306 @@
+/* Observability services hub — prototype-local styles (PF design tokens only) */
+
+/*
+ * The shared app page template (src/app/app.css `.template-page-content`) applies a
+ * secondary-gray background band by default, matching the PF6 Page shell's default
+ * background. This hub is a single grid of white PF6 Cards, so per the PF6 Page
+ * guidelines (https://www.patternfly.org/components/page — default vs. secondary
+ * PageSection variants), we override just this page's content band back to the
+ * default/primary (white) surface rather than stacking a secondary-gray band behind
+ * cards that already carry their own border for definition. Scoped to
+ * `.ols-obs-services-page` only, so no other prototype's page template is affected.
+ */
+.ols-obs-services-page .template-page-content {
+  background-color: var(--pf-t--global--background--color--primary--default) !important;
+}
+
+.ols-obs-services-muted {
+  color: var(--pf-t--global--text--color--subtle);
+  margin: 0;
+}
+
+/* ─── Operational KPI ribbon ──────────────────────────────────────────────── */
+
+/* Top margin for the metric value Title, separating it from the category heading above. */
+.ols-obs-kpi-card__value {
+  margin-top: var(--pf-t--global--spacer--sm);
+}
+
+/* Secondary label below the value (e.g. "Critical alerts") — muted via token. */
+.ols-obs-kpi-card__label {
+  color: var(--pf-t--global--text--color--subtle);
+  margin-top: var(--pf-t--global--spacer--xs);
+}
+
+.ols-obs-kpi-card__subtext {
+  color: var(--pf-t--global--text--color--subtle);
+  margin: 0;
+}
+
+.ols-obs-kpi-card__metric-label {
+  margin: 0;
+  font-size: var(--pf-t--global--font--size--sm);
+}
+
+.ols-obs-kpi-card__number {
+  font-size: var(--pf-t--global--font--size--2xl);
+  font-weight: var(--pf-t--global--font--weight--body--bold);
+  line-height: var(--pf-t--global--font--line-height--heading);
+  white-space: nowrap;
+}
+
+.ols-obs-kpi-card__number--link {
+  color: var(--pf-t--global--color--brand--default);
+  text-decoration: none;
+}
+
+.ols-obs-kpi-card__title {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: var(--pf-t--global--font--weight--body--bold);
+}
+
+.ols-obs-kpi-card__summary-row {
+  width: auto;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.ols-obs-kpi-card__metric {
+  display: flex;
+  align-items: center;
+}
+
+.ols-obs-kpi-card__body {
+  display: block;
+}
+
+.ols-obs-kpi-card__installed-icon {
+  color: var(--pf-t--global--icon--color--status--success--default);
+  width: var(--pf-t--global--font--size--lg);
+  height: var(--pf-t--global--font--size--lg);
+  flex-shrink: 0;
+}
+
+.ols-obs-kpi-card__popover-heading {
+  font-weight: var(--pf-t--global--font--weight--body--bold);
+}
+
+.ols-obs-kpi-card {
+  max-width: 100%;
+}
+
+.ols-obs-kpi-ribbon {
+  margin: 0;
+  max-width: 100%;
+}
+
+.ols-obs-kpi-popover-body {
+  max-height: min(65vh, 28rem);
+  overflow-y: auto;
+}
+
+.ols-obs-kpi-popover-body h3 {
+  margin: 0 0 var(--pf-t--global--spacer--xs);
+}
+
+.ols-obs-kpi-popover__summary,
+.ols-obs-kpi-popover__subsummary,
+.ols-obs-kpi-popover__footer-copy {
+  margin: 0;
+}
+
+.ols-obs-kpi-popover__subsummary,
+.ols-obs-kpi-popover__footer-copy {
+  color: var(--pf-t--global--text--color--subtle);
+}
+
+.ols-obs-kpi-popover__items {
+  margin-top: var(--pf-t--global--spacer--sm);
+}
+
+.ols-obs-kpi-popover__row {
+  min-width: 0;
+}
+
+.ols-obs-kpi-popover__row p {
+  margin: 0;
+}
+
+.ols-obs-kpi-popover__divider {
+  margin-block: var(--pf-t--global--spacer--md);
+}
+
+/* PF6's default HelperTextItem text color ("regular"/near-black) is meant for form
+   field hints; the recommended muted gray for auxiliary helper text is the same
+   subtle token used by the "indeterminate" variant
+   (https://www.patternfly.org/components/helper-text). We can't use that variant
+   directly since it also renders a dash icon we've intentionally omitted here, so
+   this overrides just the text color variable, which cascades to the item's text span. */
+.ols-obs-services-helper-text {
+  --pf-v6-c-helper-text__item-text--Color: var(--pf-t--global--text--color--subtle);
+}
+
+/*
+ * Keep card subtitles (e.g. "COO · Tempo · OpenTelemetry") on a single line.
+ * Scoped to this page only so it doesn't affect other prototypes.
+ */
+.ols-obs-services-page .pf-v6-c-card__subtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ols-obs-services-capability-card__summary {
+  margin: 0 0 var(--pf-t--global--spacer--md) 0;
+}
+
+.ols-obs-services-capability-card__deps-heading {
+  margin: 0 0 var(--pf-t--global--spacer--sm) 0;
+  font-size: var(--pf-t--global--font--size--sm);
+  font-weight: var(--pf-t--global--font--weight--body--bold);
+  line-height: var(--pf-t--global--font--line-height--body);
+  color: var(--pf-t--global--text--color--subtle);
+}
+
+.ols-obs-services-capability-card__deps-heading--spaced {
+  margin-top: var(--pf-t--global--spacer--md);
+}
+
+.ols-obs-services-capability-card__deps {
+  margin: 0;
+}
+
+.ols-obs-services-degraded-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 1em;
+  padding: 0;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/*
+ * Consistent section-heading bottom margin used by both the KPI ribbon heading
+ * and the capability section headings ("Installed operators", "Recommended operators").
+ * Replaces the former hardcoded 16px and the scattered pf-v6-u-mb-md utility class.
+ */
+.ols-obs-services-section-title {
+  margin-bottom: var(--pf-t--global--spacer--md);
+}
+
+/* Collapsible sections (installed + recommended) — flush left, and gap from
+   toggle title to card grid matches the KPI ribbon's section-title margin-bottom (md).
+   Directly zero the link button's block-end padding so the only contribution to the
+   gap is content padding-top: md, matching the static section title spacing exactly. */
+.ols-obs-services-installed-section .pf-v6-c-expandable-section__toggle .pf-v6-c-button {
+  padding-block-end: 0;
+}
+
+.ols-obs-services-installed-section .pf-v6-c-expandable-section__content {
+  padding-inline-start: 0;
+  padding-top: var(--pf-t--global--spacer--md);
+}
+
+/*
+ * Adds extra breathing room after the KPI ribbon so it reads as a distinct
+ * summary band, clearly separated from the capability card sections below.
+ */
+/* Space between the "Installed" and "Recommended" card grids. */
+.ols-obs-services-section-cards {
+  margin-bottom: var(--pf-t--global--spacer--xl);
+}
+
+.ols-obs-services-capabilities-toolbar {
+  width: 100%;
+  margin-bottom: var(--pf-t--global--spacer--md);
+}
+
+.ols-obs-services-capabilities-toolbar__left {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ols-obs-services-capabilities-toolbar__left-group {
+  min-width: 0;
+}
+
+.ols-obs-services-capabilities-toolbar__left-group .ols-obs-services-section-title {
+  margin-bottom: 0;
+}
+
+.ols-obs-services-capabilities-toolbar__left-group > .pf-v6-c-text-input-group {
+  flex: 0 1 260px;
+  width: 260px;
+  max-width: 100%;
+}
+
+.ols-obs-services-capabilities-toolbar__summary {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+.ols-obs-services-capability-grid {
+  align-items: stretch;
+  grid-auto-rows: auto;
+}
+
+.ols-obs-services-capability-grid > .pf-v6-l-grid__item {
+  align-self: stretch;
+  display: flex;
+}
+
+.ols-obs-services-requirements-toggle {
+  margin-bottom: var(--pf-t--global--spacer--sm);
+}
+
+.ols-obs-services-empty-state {
+  padding-block: var(--pf-t--global--spacer--2xl);
+}
+
+@media (max-width: 768px) {
+  .ols-obs-services-capabilities-toolbar__left-group {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ols-obs-services-capabilities-toolbar__left-group > .pf-v6-c-text-input-group {
+    flex-basis: auto;
+    width: min(260px, 100%);
+  }
+
+  .ols-obs-services-capabilities-toolbar__summary {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+
+  .ols-obs-kpi-card__summary-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ols-obs-kpi-card__summary-row > .pf-v6-l-flex__item {
+    width: 100%;
+  }
+
+  .ols-obs-kpi-card__summary-row .pf-v6-c-divider {
+    width: 100%;
+  }
+
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ols-obs-services-capabilities-toolbar__summary {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+}
+
+.ols-obs-services-alert {
+  margin-top: var(--pf-t--global--spacer--md);
+}

@@ -9,10 +9,22 @@
  */
 
 import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { RouteConfig } from '@app/core/types';
 import { Content, PageSection } from '@patternfly/react-core';
 import { ObservabilityServicesPage } from './pages/ObservabilityServicesPage';
+import { ObservabilityServicesPage as ObservabilityServicesPageV3 } from './versions/v3/pages/ObservabilityServicesPage';
+
+const ObservabilityServicesVersionedRoute: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const version = searchParams.get('version');
+
+  // The canonical route and ?version=v3 are the isolated v3 baseline. Explicit
+  // v1 and v2 links remain on the original implementations for comparison.
+  return version === 'v1' || version === 'v2'
+    ? <ObservabilityServicesPage />
+    : <ObservabilityServicesPageV3 />;
+};
 
 const ObserveNavPlaceholder: React.FC = () => (
   <PageSection>
@@ -40,7 +52,7 @@ export const routes: RouteConfig[] = [
   // Share: …/core/observe/observability-services
   {
     path: '/core/observe/observability-services',
-    element: <ObservabilityServicesPage />,
+    element: <ObservabilityServicesVersionedRoute />,
     label: 'Observability services',
     title: 'Observability services',
     navigation: {

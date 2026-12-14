@@ -29,11 +29,12 @@ import '../observability-services.css';
  * Observe → Observability services
  * Post–Cluster Observability Operator installation hub.
  *
- * Versioning via URL search param (controls surfaced in the prototype banner):
+ * This module is used for explicit archived version links:
  *   ?version=v1  →  v1.0.0 legacy baseline (frozen)
- *   (no param)   →  v2.0.0 Day 0 / Day 1 simulation (default)
+ *   ?version=v2  →  v2.0.0 archived baseline
+ * The unparameterized route is dispatched to the isolated v3 module.
  *
- * v2 simulation:
+ * Archived v2 simulation:
  *   Day 0 — COO installed, MonitoringStack CR not configured.
  *   Day 1 — MonitoringStack configured; Metrics & Alerting becomes active.
  *   Transition triggered by the SimulationStepBanner button OR by clicking

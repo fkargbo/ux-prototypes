@@ -7,21 +7,22 @@ import {
   MenuToggle,
 } from '@patternfly/react-core';
 
-export type PrototypeVersion = 'v1' | 'v2';
+export type PrototypeVersion = 'v1' | 'v2' | 'v3';
 
 export const VERSION_PARAM = 'version';
-export const DEFAULT_VERSION: PrototypeVersion = 'v2';
+export const DEFAULT_VERSION: PrototypeVersion = 'v3';
 
 export const VERSIONS: { id: PrototypeVersion; label: string; description: string }[] = [
+  { id: 'v3', label: 'v3.0.0', description: 'Current / Active' },
+  { id: 'v2', label: 'v2.0.0', description: 'Archived baseline' },
   { id: 'v1', label: 'v1.0.0', description: 'Legacy / Base' },
-  { id: 'v2', label: 'v2.0.0', description: 'Current / Active' },
 ];
 
 /** Read the current prototype version from the URL search param. */
 export const usePrototypeVersion = (): PrototypeVersion => {
   const [searchParams] = useSearchParams();
   const raw = searchParams.get(VERSION_PARAM);
-  return raw === 'v1' || raw === 'v2' ? raw : DEFAULT_VERSION;
+  return raw === 'v1' || raw === 'v2' || raw === 'v3' ? raw : DEFAULT_VERSION;
 };
 
 /**
@@ -38,7 +39,7 @@ export const VersionSelector: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const current = usePrototypeVersion();
 
-  const currentMeta = VERSIONS.find((v) => v.id === current) ?? VERSIONS[1];
+  const currentMeta = VERSIONS.find((v) => v.id === current) ?? VERSIONS[0];
 
   const onSelect = (version: PrototypeVersion) => {
     setIsOpen(false);
