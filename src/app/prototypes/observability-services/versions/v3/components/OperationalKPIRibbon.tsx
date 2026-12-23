@@ -77,34 +77,28 @@ const StackSummaryPopoverBody: React.FC<{
   lifecycleItems: LifecycleItem[];
   operatorItems: OperatorItem[];
   enabledCount: number;
-  inProgressCount: number;
-  failedCount: number;
-  availableCount: number;
   installedCount: number;
-  installingCount: number;
-  failedOperatorCount: number;
 }> = ({
   lifecycleItems,
   operatorItems,
   enabledCount,
-  inProgressCount,
-  failedCount,
-  availableCount,
   installedCount,
-  installingCount,
-  failedOperatorCount,
 }) => (
   <div className="ols-obs-kpi-popover-body">
-    <section aria-labelledby="ols-kpi-capability-lifecycle">
-      <Title headingLevel="h3" size="md" id="ols-kpi-capability-lifecycle">
-        Capability lifecycle
-      </Title>
-      <Content component="p" className="ols-obs-kpi-popover__summary">
-        <strong>{enabledCount} of {lifecycleItems.length} enabled</strong>
-      </Content>
-      <Content component="small" className="ols-obs-kpi-popover__subsummary">
-        {inProgressCount} in progress · {failedCount} failed · {availableCount} available to set up
-      </Content>
+    <section aria-labelledby="ols-kpi-capabilities">
+      <Flex
+        justifyContent={{ default: 'justifyContentSpaceBetween' }}
+        alignItems={{ default: 'alignItemsCenter' }}
+        gap={{ default: 'gapSm' }}
+        className="ols-obs-kpi-popover__section-header"
+      >
+        <Title headingLevel="h3" size="md" id="ols-kpi-capabilities">
+          Capabilities
+        </Title>
+        <Content component="p" className="ols-obs-kpi-popover__summary">
+          <strong>{enabledCount} of {lifecycleItems.length} enabled</strong>
+        </Content>
+      </Flex>
       <Flex direction={{ default: 'column' }} gap={{ default: 'gapXs' }} className="ols-obs-kpi-popover__items">
         {lifecycleItems.map((item) => {
           const status = lifecyclePresentation(item.state);
@@ -126,16 +120,20 @@ const StackSummaryPopoverBody: React.FC<{
 
     <Divider className="ols-obs-kpi-popover__divider" />
 
-    <section aria-labelledby="ols-kpi-operator-rollout">
-      <Title headingLevel="h3" size="md" id="ols-kpi-operator-rollout">
-        Operator rollout
-      </Title>
-      <Content component="p" className="ols-obs-kpi-popover__summary">
-        <strong>{installedCount} installed</strong>
-      </Content>
-      <Content component="small" className="ols-obs-kpi-popover__subsummary">
-        {installedCount} installed · {installingCount} installing · {failedOperatorCount} failed
-      </Content>
+    <section aria-labelledby="ols-kpi-operators">
+      <Flex
+        justifyContent={{ default: 'justifyContentSpaceBetween' }}
+        alignItems={{ default: 'alignItemsCenter' }}
+        gap={{ default: 'gapSm' }}
+        className="ols-obs-kpi-popover__section-header"
+      >
+        <Title headingLevel="h3" size="md" id="ols-kpi-operators">
+          Operators
+        </Title>
+        <Content component="p" className="ols-obs-kpi-popover__summary">
+          <strong>{installedCount} installed</strong>
+        </Content>
+      </Flex>
       <Flex direction={{ default: 'column' }} gap={{ default: 'gapXs' }} className="ols-obs-kpi-popover__items">
         {operatorItems.map((item) => {
           const status = operatorPresentation(item.state);
@@ -218,8 +216,6 @@ export const OperationalKPIRibbon: React.FC<OperationalKPIRibbonProps> = ({ capa
 
   const enabledCount = lifecycleItems.filter((item) => item.state === 'ready').length;
   const inProgressCount = lifecycleItems.filter((item) => item.state === 'in-progress').length;
-  const failedCount = lifecycleItems.filter((item) => item.state === 'failed').length;
-  const availableCount = lifecycleItems.filter((item) => item.state === 'available').length;
   const degradedComponents = capabilities.flatMap((capability) =>
     (capability.dependencies ?? [])
       .filter((dependency) => dependency.state === 'degraded')
@@ -289,12 +285,7 @@ export const OperationalKPIRibbon: React.FC<OperationalKPIRibbonProps> = ({ capa
                       lifecycleItems={lifecycleItems}
                       operatorItems={operatorItems}
                       enabledCount={enabledCount}
-                      inProgressCount={inProgressCount}
-                      failedCount={failedCount}
-                      availableCount={availableCount}
                       installedCount={installedCount}
-                      installingCount={installingCount}
-                      failedOperatorCount={failedOperatorCount}
                     />
                   )}
                   footerContent={footerContent}

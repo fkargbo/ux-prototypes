@@ -110,6 +110,19 @@
   margin: 0;
 }
 
+.ols-obs-kpi-popover__section-header {
+  margin-bottom: var(--pf-t--global--spacer--sm);
+}
+
+.ols-obs-kpi-popover__section-header h3 {
+  margin: 0;
+}
+
+.ols-obs-kpi-popover__summary {
+  text-align: right;
+  white-space: nowrap;
+}
+
 .ols-obs-kpi-popover__subsummary,
 .ols-obs-kpi-popover__footer-copy {
   color: var(--pf-t--global--text--color--subtle);
