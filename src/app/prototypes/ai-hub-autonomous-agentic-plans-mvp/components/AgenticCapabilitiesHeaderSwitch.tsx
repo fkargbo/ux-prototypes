@@ -37,8 +37,8 @@ const AgenticCapabilitiesPopoverBody = (
         logs, correlates telemetry, and creates structured remediation plans.
       </li>
       <li>
-        <strong>When Disabled:</strong> The engine goes entirely code-silent. Background analysis
-        halts, active executions freeze, and API token consumption drops to zero.
+        <strong>When disabled</strong>: The engine goes entirely code-silent. Background analysis halts,
+        in-progress runs are permanently terminated, and API token consumption drops to zero.
       </li>
     </ul>
   </>
